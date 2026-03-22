@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Night Elf Memory Game</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app">
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+    <section class="panel">
+      <header class="hero">
+        <div class="hero-top">
+          <p class="eyebrow">Warcraft III Training</p>
+          <div id="race-selector" class="race-selector" aria-label="Race selector">
+            <button class="race-button is-active" type="button" data-race="night-elf" aria-pressed="true" title="Night Elf">
+              <span class="race-badge">
+                <img src="./assets/elf.png" alt="Night Elf">
+              </span>
+            </button>
+            <button class="race-button" type="button" data-race="human" aria-pressed="false" title="Human">
+              <span class="race-badge">
+                <img src="./assets/HUM.png" alt="Human">
+              </span>
+            </button>
+            <button class="race-button" type="button" data-race="orc" aria-pressed="false" title="Orc">
+              <span class="race-badge">
+                <img src="./assets/orc-clean.png" alt="Orc">
+              </span>
+            </button>
+            <button class="race-button" type="button" data-race="undead" aria-pressed="false" title="Undead">
+              <span class="race-badge">
+                <img src="./assets/ud.png" alt="Undead">
+              </span>
+            </button>
+          </div>
+        </div>
+        <h1 id="page-title">Night Elf Unit Value Game</h1>
+      </header>
+
+      <section class="toolbar">
+        <div class="toolbar-group">
+          <button id="shuffle-button" type="button">Shuffle Rows and Columns</button>
+          <button id="reset-button" type="button">Reset All Fields</button>
+          <button id="reveal-button" type="button">Reveal Answers</button>
+        </div>
+
+        <div class="mode-toggles">
+          <label class="hardcore-toggle" for="music-toggle">
+            <input id="music-toggle" type="checkbox">
+            <span>Music</span>
+          </label>
+
+          <label class="hardcore-toggle" for="supply-only-toggle">
+            <input id="supply-only-toggle" type="checkbox">
+            <span>Supply Only</span>
+          </label>
+
+          <label class="hardcore-toggle" for="hardcore-toggle">
+            <input id="hardcore-toggle" type="checkbox">
+            <span>Hardcore Mode</span>
+          </label>
+        </div>
+      </section>
+
+      <div class="stats-row">
+        <div class="scoreboard">
+          <div class="score-card">
+            <span class="label">Correct</span>
+            <strong id="correct-count">0</strong>
+          </div>
+          <div class="score-card">
+            <span class="label">Total</span>
+            <strong id="total-count">0</strong>
+          </div>
+        </div>
+
+        <div class="timer-card">
+          <span class="timer-label">Stopwatch</span>
+          <strong id="timer-display">00:00.00</strong>
+        </div>
+      </div>
+
+      <p id="status-text" class="status-text">
+        Fill the values from memory. In Hardcore Mode, a wrong answer resets and shuffles the board.
+      </p>
+
+      <section class="board-wrap">
+        <div class="table-scroll">
+          <table class="memory-table">
+            <thead id="game-head"></thead>
+            <tbody id="game-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
